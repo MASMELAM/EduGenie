@@ -1,0 +1,215 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #2c0d3c, #4b1b7d);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+
+#starfield {
+  position: absolute; /*keeps starfield contained*/
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-page button {
+  position: absolute;
+  float: top left;
+  z-index: 100;
+  top: 9.5%;
+  left: 2%;
+  color: white;
+  background-color: #4b0b79;
+  border-radius: 40px;
+  border: 1px #4b0b79 solid;
+  font-size: 15px;
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 10px 2px rgb(238, 238, 216);
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.home-page button:hover {
+  background: #d99ed4;
+}
+
+.chat-container {
+  background: #4b0b79;
+  position: relative;
+  overflow: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0px;
+}
+
+.chat-box {
+  height: 80vh;               /* taller area for messages */
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+
+.chat-header {
+  background-image: url("imgs/stars.jpg");
+  background-position: center;
+  background-size: 60%;
+  font-size: 2rem;
+  font-weight: 1000;
+  color: rgb(0, 0, 0);
+  text-align: center;
+  text-shadow: -1px 2px 2px #ffffff;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+
+
+
+.message {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 10px 15px;
+  border-radius: 15px;
+  line-height: 1.4;
+}
+
+.message.bot .bubble {
+  background: #edd2eb;
+  color: #000;
+  border-bottom-left-radius: 0;
+}
+
+.message.user .bubble {
+  background: #96248d;
+  color: #ffffff;
+  border-bottom-right-radius: 0;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex: 1;
+  border: none;
+  padding: 15px;
+  font-size: 1em;
+  outline: none;
+}
+
+.chat-input button {
+  background: #D17AFF;
+  color: white;
+  border: none;
+  padding: 0 20px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: 0.3s;
+}
+
+.chat-input button:hover {
+  background: #65085d;
+}
+
+/* Scrollbar styling */
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+#controls button {
+  background-color: #edd2eb;
+  border-radius: 50px;
+  border: 1px #701769 solid;
+  padding: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 10px 0.5px rgb(238, 238, 216); /* purple glow */
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+#controls button:hover {
+  background-color: #d99ed4;
+  
+}
+
+select {
+  background-color: #edd2eb;
+  font-size: 14px;
+}
+
+.bubble img { /* genie emoji*/
+  vertical-align: middle;
+  margin-left: 5px; /* space between text and image */
+}
+
+
+
+/* stack centered, near lower-middle of the screen */
+.cta-stack {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 220px;           /* adjust up/down as you like */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;               /* space between the buttons */
+  z-index: 2;
+}
+
+/* shared button style */
+.cta-button {
+  display: inline-block;
+  background: rgba(166,108,255,1);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 25px;
+  padding: 1rem 3rem;
+  font-size: 1.5rem;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(166,108,255,0.7), 0 0 40px rgba(166,108,255,0.4);
+  cursor: pointer;
+  text-decoration: none;   /* so the <a> looks like a button */
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+
+/* hover effect */
+.cta-button:hover {
+  transform: scale(1.08);
+  background: rgba(186,128,255,1);
+  box-shadow: 0 0 30px rgba(186,128,255,0.9), 0 0 60px rgba(166,108,255,0.6);
+}
+
+/* make the Resources button feel slightly secondary */
+.cta-button.secondary {
+  background: rgba(166,108,255,0.85);
+  box-shadow: 0 0 16px rgba(166,108,255,0.6), 0 0 30px rgba(166,108,255,0.35);
+}
